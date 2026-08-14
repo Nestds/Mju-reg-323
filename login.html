@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ SSO - มหาวิทยาลัยแม่โจ้</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Inline CSS สำรอง ป้องกันปัญหาหน้าขาวเมื่อหาไฟล์ CSS ไม่เจอ -->
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+    }
+    .auth-wrapper {
+      width: 100%;
+      max-width: 420px;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    .auth-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .auth-logo {
+      background: #ecfdf5;
+      color: #047857;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem auto;
+    }
+    .auth-header h2 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .auth-header p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #334155;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #047857;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      box-sizing: border-box;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #047857;
+      color: #ffffff;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #065f46;
+    }
+    .btn-demo {
+      background: #ffffff;
+      color: #047857;
+      border: 2px solid #047857;
+      margin-top: 0.75rem;
+    }
+    .btn-demo:hover {
+      background: #ecfdf5;
+    }
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .auth-footer a {
+      color: #64748b;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .auth-footer a:hover {
+      color: #047857;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      
+      <div class="auth-header">
+        <div class="auth-logo">
+  <img src="logo.png" alt="MJU Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+      </div>
+      
+        <h2>MJU Single Sign-On</h2>
+        <p>เข้าสู่ระบบบริการการศึกษา มหาวิทยาลัยแม่โจ้</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">รหัสนักศึกษา / บัญชีผู้ใช้</label>
+          <input type="text" id="username" class="form-control" placeholder="เช่น 6604101xxx" value="6604101999" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">รหัสผ่าน (Password)</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" value="123456" />
+        </div>
+
+        <!-- ปุ่มกดเข้าสู่ระบบปกติ -->
+        <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+        
+        <!-- ปุ่มกดดูตัวอย่างทันที ไม่ต้องกรอก -->
+        <button type="button" onclick="goToDemo()" class="btn btn-demo">
+          🚀 เข้าชมระบบด้วยบัญชีตัวอย่าง (Demo View)
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="index.html">← กลับไปยังหน้าหลัก</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function goToDemo() {
+      sessionStorage.setItem('isLoggedIn', 'true');
+      sessionStorage.setItem('studentId', '6604101999');
+      sessionStorage.setItem('studentName', 'นาย สมชาย ใจดี');
+      window.location.href = 'results.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      goToDemo();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบบริการการศึกษา - มหาวิทยาลัยแม่โจ้</title>
+  
+  <!-- Google Fonts: Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <header class="app-header">
+    <div class="header-container container">
+      <div class="brand">
+        <div class="brand-logo">
+  <img src="logo.png" alt="MJU Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+</div>
+        <div class="brand-text">
+          <span class="brand-title">MAEJO UNIVERSITY</span>
+          <span class="brand-sub">ระบบบริการการศึกษา</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-login">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          เข้าสู่ระบบ (SSO)
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="hero-portal">
+    <div class="container">
+      <div class="hero-content">
+        <span class="badge badge-accent">Educational Services System</span>
+        <h1>ศูนย์บริการการศึกษาออนไลน์ มหาวิทยาลัยแม่โจ้</h1>
+        <p>บริการข้อมูลข่าวสาร ข้อมูลการลงทะเบียน ตารางสอบ และปฏิทินการศึกษาสำหรับนักศึกษาและบุคลากร</p>
+      </div>
+    </div>
+  </section>
+
+
+  <main class="main-content container">
+  
+    <aside class="side-nav">
+      <div class="nav-card">
+        <div class="nav-title">เมนูบริการทั่วไป</div>
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">📢 ประกาศข่าวสาร</a></li>
+          <li><a href="#">📚 วิชาที่เปิดสอน</a></li>
+          <li><a href="#">📅 ปฏิทินการศึกษา</a></li>
+          <li><a href="#">👨‍🏫 ตารางสอนอาจารย์</a></li>
+          <li><a href="#">🏛️ ตารางการใช้ห้องเรียน</a></li>
+          <li><a href="#">📖 หลักสูตรการศึกษา</a></li>
+        </ul>
+        
+        <div class="nav-title">เมนูสำหรับนักศึกษา</div>
+        <div class="sso-notice">
+          <p><strong>ต้องการดูผลการเรียน?</strong></p>
+          <small>กรุณาลงชื่อเข้าใช้ด้วยบัญชีนักศึกษา (MJU SSO)</small>
+          <a href="login.html" class="btn btn-outline btn-block mt-2" style="border-color: #047857; color: #047857;">
+            🔐 เข้าสู่ระบบเพื่อดูเกรด
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <section class="feed-content">
+      
+      <div class="card announcement-main">
+        <div class="card-header">
+          <div class="tag tag-urgent">ด่วนที่สุด</div>
+          <span class="announce-date">14 สิงหาคม 2569</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">กำหนดการสอบกลางภาค ภาคเรียนที่ 1 ปีการศึกษา 2569</h2>
+          <div class="exam-banner">
+            <div class="exam-dates">
+              <span class="label">ช่วงเวลาการสอบ</span>
+              <div class="date-range">24 - 30 สิงหาคม 2569</div>
+            </div>
+            <p class="exam-info">
+              นักศึกษาสามารถตรวจสอบตารางสอบและเลขที่นั่งสอบผ่านระบบบริการการศึกษา ได้ตั้งแต่วันนี้เป็นต้นไป
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>ประกาศโดย: สำนักบริหารและพัฒนาวิชาการ</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Maejo University. Educational Services Division. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

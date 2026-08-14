@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ผลการเรียนนักศึกษา - ระบบบริการการศึกษา มหาวิทยาลัยแม่โจ้</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-dashboard">
+
+  <!-- Header for Authenticated Student -->
+  <header class="app-header header-dark">
+    <div class="header-container container">
+      <div class="brand">
+  <div class="brand-logo">
+    <img src="logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+  </div>
+  <div class="brand-text">
+    <span class="brand-title">MAEJO UNIVERSITY</span>
+    <span class="brand-sub">Student Portal</span>
+  </div>
+</div>
+
+      <div class="user-profile-head">
+        <div class="user-avatar">นาย</div>
+        <div class="user-info">
+          <span class="user-name" id="displayStudentName">นาย สมชาย ใจดี</span>
+          <span class="user-id" id="displayStudentId">รหัส: 6604101999</span>
+        </div>
+        <button onclick="logout()" class="btn btn-sm btn-logout" title="ออกจากระบบ">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Layout -->
+  <main class="main-content container dashboard-layout">
+    
+    <!-- Student Sidebar Nav -->
+    <aside class="side-nav">
+      <div class="nav-card">
+        <div class="nav-title">เมนูนกศึกษา</div>
+        <ul class="nav-list">
+          <li><a href="#" class="active">📊 ตรวจสอบผลการเรียน</a></li>
+          <li><a href="#">📅 ตารางเรียนส่วนตัว</a></li>
+          <li><a href="#">📝 ผลการลงทะเบียน</a></li>
+          <li><a href="#">💳 ตรวจสอบค่าธรรมเนียม</a></li>
+          <li><a href="#">👤 ประวัตินักศึกษา</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Student Grade Content -->
+    <section class="dashboard-content">
+      
+      <!-- Student Info Summary Header Card -->
+      <div class="card student-info-card">
+        <div class="student-info-grid">
+          <div>
+            <span class="info-label">สังกัดคณะ</span>
+            <span class="info-value">คณะวิทยาศาสตร์</span>
+          </div>
+          <div>
+            <span class="info-label">สาขาวิชา</span>
+            <span class="info-value">วิทยาการคอมพิวเตอร์</span>
+          </div>
+          <div>
+            <span class="info-label">สถานะภาพนักศึกษา</span>
+            <span class="badge badge-success">กำลังศึกษา</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPA Stats Widget -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-title">เกรดเฉลี่ยสะสม (GPAX)</span>
+          <div class="stat-value text-primary">3.52</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">หน่วยกิตสะสม</span>
+          <div class="stat-value">48 <small>/ 130</small></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">เกรดเฉลี่ยประจำภาค (GPA)</span>
+          <div class="stat-value text-accent">3.65</div>
+        </div>
+      </div>
+
+      <!-- Grades Table Card -->
+      <div class="card">
+        <div class="card-header border-bottom">
+          <h3 class="card-heading">ผลการศึกษา ภาคเรียนที่ 2/2568</h3>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="tableModern">
+              <thead>
+                <tr>
+                  <th>รหัสวิชา</th>
+                  <th>ชื่อวิชา</th>
+                  <th class="text-center">หน่วยกิต</th>
+                  <th class="text-center">เกรด (Grade)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="code-badge">คป231</span></td>
+                  <td>โครงสร้างข้อมูลและอัลกอริทึม</td>
+                  <td class="text-center">3 (2-2-5)</td>
+                  <td class="text-center"><span class="grade-pill grade-a">A</span></td>
+                </tr>
+                <tr>
+                  <td><span class="code-badge">คป232</span></td>
+                  <td>การวิเคราะห์และออกแบบระบบ</td>
+                  <td class="text-center">3 (3-0-6)</td>
+                  <td class="text-center"><span class="grade-pill grade-bplus">B+</span></td>
+                </tr>
+                <tr>
+                  <td><span class="code-badge">คป241</span></td>
+                  <td>ระบบเครือข่ายคอมพิวเตอร์</td>
+                  <td class="text-center">3 (2-2-5)</td>
+                  <td class="text-center"><span class="grade-pill grade-a">A</span></td>
+                </tr>
+                <tr>
+                  <td><span class="code-badge">ศท102</span></td>
+                  <td>ภาษาอังกฤษเพื่อการสื่อสาร 2</td>
+                  <td class="text-center">3 (3-0-6)</td>
+                  <td class="text-center"><span class="grade-pill grade-b">B</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Maejo University. Student Portal System.</p>
+    </div>
+  </footer>
+
+  <script>
+    // แสดงข้อมูลตัวอย่างทันทีโดยไม่ต้องบังคับเช็กล็อกอิน
+    const savedId = sessionStorage.getItem('studentId');
+    const savedName = sessionStorage.getItem('studentName');
+
+    document.getElementById('displayStudentId').innerText = 'รหัส: ' + (savedId || '6604101999');
+    document.getElementById('displayStudentName').innerText = savedName || 'นาย สมชาย ใจดี';
+
+    // ฟังก์ชันออกจากระบบ กดแล้วเด้งกลับหน้าหลัก
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
